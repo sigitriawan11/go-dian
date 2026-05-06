@@ -1,0 +1,93 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String    @id @default(cuid())
+  email      String    @unique
+  password   String
+  name       String
+  role       Role      @default(ADMIN)
+  employeeId String?   @unique
+  employee   Employee? @relation(fields: [employeeId], references: [id])
+  createdAt  DateTime  @default(now())
+}
+
+enum Role {
+  ADMIN
+  EMPLOYEE
+}
+
+model Employee {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  phone     String?
+  balance   Decimal  @default(0) @db.Decimal(12, 2)
+  orders    Order[]
+  user      User?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Vendor {
+  id        String   @id @default(cuid())
+  name      String
+  location  String
+  phone     String?
+  address   String?
+  orders    Order[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([name, location])
+}
+
+model Order {
+  id            String      @id @default(cuid())
+  employee      Employee    @relation(fields: [employeeId], references: [id])
+  employeeId    String
+  vendor        Vendor      @relation(fields: [vendorId], references: [id])
+  vendorId      String
+  items         String?
+  price         Decimal?    @db.Decimal(12, 2)
+  status        OrderStatus @default(PENDING)
+  paymentStatus PayStatus   @default(UNPAID)
+  payment       Payment?
+  notes         String?
+  orderedAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}
+
+model Payment {
+  id         String        @id @default(cuid())
+  order      Order         @relation(fields: [orderId], references: [id])
+  orderId    String        @unique
+  proofUrl   String?
+  status     PaymentStatus @default(PENDING)
+  amount     Decimal       @db.Decimal(12, 2)
+  verifiedAt DateTime?
+  createdAt  DateTime      @default(now())
+}
+
+enum OrderStatus {
+  PENDING
+  COMPLETED
+  CANCELLED
+}
+
+enum PayStatus {
+  PAID
+  UNPAID
+}
+
+enum PaymentStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
