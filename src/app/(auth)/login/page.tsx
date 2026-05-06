@@ -285,24 +285,6 @@ export default function LoginPage() {
               )}
             </Button>
           </form>
-
-          <div
-            className="mt-8 p-4 rounded-xl flex gap-3"
-            style={{
-              background: "rgba(124,111,255,0.06)",
-              border: "1px solid rgba(124,111,255,0.15)",
-            }}
-          >
-            <div className="text-accent-primary mt-0.5">💡</div>
-            <div>
-              <p className="text-xs font-medium mb-1" style={{ color: "#7C6FFF" }}>
-                Default credentials
-              </p>
-              <p className="text-xs" style={{ color: "#9896B0", fontFamily: "var(--font-jetbrains-mono)" }}>
-                admin@godian.com / admin123
-              </p>
-            </div>
-          </div>
         </div>
       </div>
     </div>
