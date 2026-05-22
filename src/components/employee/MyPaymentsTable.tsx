@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { CreditCard, Upload, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { formatRupiah, truncateId, formatDate } from "@/lib/utils";
+import { formatRupiah, truncateId, formatDate, normalizeProofUrl } from "@/lib/utils";
 import { PaymentStatus } from "@/types";
 import UploadProofDialog from "@/components/payments/UploadProofDialog";
 
@@ -129,8 +129,8 @@ export default function MyPaymentsTable() {
                     </td>
                     <td className="px-5 py-3.5">{statusBadge(payment.status)}</td>
                     <td className="px-5 py-3.5">
-                      {payment.proofUrl ? (
-                        <a href={payment.proofUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-xs transition-colors hover:opacity-80" style={{ color: "#38BDF8" }}>
+                      {normalizeProofUrl(payment.proofUrl) ? (
+                        <a href={normalizeProofUrl(payment.proofUrl) ?? "#"} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-xs transition-colors hover:opacity-80" style={{ color: "#38BDF8" }}>
                           <ExternalLink className="w-3 h-3" />
                           View
                         </a>

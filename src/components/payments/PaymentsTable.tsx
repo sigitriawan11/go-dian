@@ -8,7 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { formatRupiah, truncateId, formatDate } from "@/lib/utils";
+import { formatRupiah, truncateId, formatDate, normalizeProofUrl } from "@/lib/utils";
 import { PaymentWithRelations, PaymentStatus } from "@/types";
 import UploadProofDialog from "./UploadProofDialog";
 
@@ -157,9 +157,9 @@ export default function PaymentsTable({ refreshKey }: { refreshKey: number }) {
                     </td>
                     <td className="px-5 py-3.5">{statusBadge(payment.status)}</td>
                     <td className="px-5 py-3.5">
-                      {payment.proofUrl ? (
+                      {normalizeProofUrl(payment.proofUrl) ? (
                         <a
-                          href={payment.proofUrl}
+                          href={normalizeProofUrl(payment.proofUrl) ?? "#"}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex items-center gap-1.5 text-xs transition-colors hover:opacity-80"

@@ -2,6 +2,7 @@ import { redirect, notFound } from "next/navigation";
 import { getSession } from "@/lib/session";
 import { prisma } from "@/lib/db";
 import { formatRupiah, formatDateTime, truncateId } from "@/lib/utils";
+import { formatRupiah, formatDateTime, normalizeProofUrl } from "@/lib/utils";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { OrderStatus, PayStatus, PaymentStatus } from "@prisma/client";
@@ -141,12 +142,12 @@ export default async function OrderDetailPage({ params }: { params: { id: string
               </span>
             </div>
           </div>
-          {order.payment.proofUrl && (
+          {normalizeProofUrl(order.payment.proofUrl) && (
             <div>
               <p className="text-xs mb-2" style={{ color: "#5E5C72" }}>Transfer Proof</p>
-              <a href={order.payment.proofUrl} target="_blank" rel="noopener noreferrer">
+                  <a href={normalizeProofUrl(order.payment.proofUrl) ?? "#"} target="_blank" rel="noopener noreferrer">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={order.payment.proofUrl} alt="Payment proof" className="max-h-48 rounded-lg object-contain" />
+                    <img src={normalizeProofUrl(order.payment.proofUrl) ?? ""} alt="Payment proof" className="max-h-48 rounded-lg object-contain" />
               </a>
             </div>
           )}

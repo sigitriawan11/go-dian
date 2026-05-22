@@ -57,3 +57,18 @@ export function getBalanceColor(balance: number): string {
   if (balance >= 10000) return "text-semantic-amber";
   return "text-semantic-red";
 }
+
+export function normalizeProofUrl(url: string | null | undefined): string | null {
+  if (!url) return null;
+
+  const sanitized = url.trim().replace(/\\/g, "/");
+  if (!sanitized) return null;
+
+  // Keep fully qualified URLs untouched.
+  if (sanitized.startsWith("http://") || sanitized.startsWith("https://")) {
+    return sanitized;
+  }
+
+  // Ensure stored paths like "uploads/file.jpg" become "/uploads/file.jpg".
+  return sanitized.startsWith("/") ? sanitized : `/${sanitized}`;
+}
